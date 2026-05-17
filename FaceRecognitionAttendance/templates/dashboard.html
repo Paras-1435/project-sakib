@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Face Attendance{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <span>Total Students</span>
+        <strong id="totalStudents">0</strong>
+    </article>
+    <article class="stat-card">
+        <span>Today's Attendance</span>
+        <strong id="todayAttendance">0</strong>
+    </article>
+    <article class="stat-card">
+        <span>Attendance Percentage</span>
+        <strong id="attendancePercentage">0%</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Latest Activity</p>
+            <h2>Recent Attendance Logs</h2>
+        </div>
+        <button class="secondary-btn" id="refreshDashboard">Refresh</button>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="recentLogs"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

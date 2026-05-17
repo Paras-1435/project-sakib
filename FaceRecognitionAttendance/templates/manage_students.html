@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Manage Students | Face Attendance{% endblock %}
+{% block page_title %}Manage Students{% endblock %}
+{% block content %}
+<section class="two-column manage-layout">
+    <section class="panel">
+        <div class="filters">
+            <input id="studentSearch" placeholder="Search students">
+            <button class="primary-btn" id="refreshStudents">Refresh</button>
+            <button class="secondary-btn" id="retrainModel">Re-train Model</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <form class="panel form-grid compact-form" id="editForm">
+        <h2>Edit Student</h2>
+        <input id="studentId" hidden>
+        <div class="field">
+            <label>Name</label>
+            <input id="editName" required>
+        </div>
+        <div class="field">
+            <label>Roll Number</label>
+            <input id="editRoll" required>
+        </div>
+        <div class="field">
+            <label>Class</label>
+            <input id="editClass" required>
+        </div>
+        <div class="field">
+            <label>Section</label>
+            <input id="editSection" required>
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input id="editEmail" type="email">
+        </div>
+        <div class="field">
+            <label>Phone</label>
+            <input id="editPhone">
+        </div>
+        <div class="form-actions">
+            <button class="primary-btn" type="submit">Update</button>
+            <button class="danger-btn" type="button" id="deleteStudent">Delete</button>
+        </div>
+        <p class="status-line" id="imageInfo">Select a student to view image count.</p>
+    </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/manage_students.js') }}"></script>
+{% endblock %}

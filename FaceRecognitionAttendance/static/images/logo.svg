@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Face Attendance Logo">
+  <rect width="96" height="96" rx="22" fill="#0f766e"/>
+  <path d="M28 35c0-8 6-14 14-14h12c8 0 14 6 14 14v4h-8v-4c0-4-3-7-7-7H43c-4 0-7 3-7 7v4h-8v-4Z" fill="#ccfbf1"/>
+  <path d="M25 44h46v13c0 13-10 23-23 23S25 70 25 57V44Z" fill="#f8fafc"/>
+  <circle cx="39" cy="56" r="4" fill="#0f172a"/>
+  <circle cx="57" cy="56" r="4" fill="#0f172a"/>
+  <path d="M39 68c5 4 13 4 18 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+</svg>

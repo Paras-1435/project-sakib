@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Take Attendance | Face Attendance{% endblock %}
+{% block page_title %}Take Attendance{% endblock %}
+{% block content %}
+<section class="panel camera-panel wide-camera">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Live Recognition</p>
+            <h2>Webcam Attendance</h2>
+        </div>
+        <div class="inline-actions">
+            <select id="cameraSelect" class="camera-select"></select>
+            <button class="primary-btn" id="startAttendance">Start</button>
+            <button class="secondary-btn" id="stopAttendance">Stop</button>
+        </div>
+    </div>
+    <div class="video-frame attendance-frame">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+    </div>
+    <canvas id="captureCanvas" hidden></canvas>
+    <p class="status-line" id="recognitionStatus">Start camera to mark attendance.</p>
+</section>
+
+<section class="panel">
+    <div class="section-head">
+        <h2>Marked This Session</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="sessionLogs"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/attendance.js') }}"></script>
+{% endblock %}

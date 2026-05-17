@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Add Student | Face Attendance{% endblock %}
+{% block page_title %}Add Student{% endblock %}
+{% block content %}
+<section class="two-column">
+    <form class="panel form-grid" id="studentForm">
+        <div class="field">
+            <label>Student Name</label>
+            <input id="name" required>
+        </div>
+        <div class="field">
+            <label>Roll Number</label>
+            <input id="rollNo" required>
+        </div>
+        <div class="field">
+            <label>Class</label>
+            <input id="className" required>
+        </div>
+        <div class="field">
+            <label>Section</label>
+            <input id="section" required>
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input id="email" type="email">
+        </div>
+        <div class="field">
+            <label>Phone</label>
+            <input id="phone">
+        </div>
+        <div class="form-actions">
+            <button type="button" class="primary-btn" id="saveStudent">Save Student</button>
+            <button type="reset" class="secondary-btn" id="clearForm">Clear</button>
+        </div>
+        <div class="training-box" id="trainingBox" hidden>
+            <div class="loader"></div>
+            <span>Training model...</span>
+        </div>
+    </form>
+
+    <section class="panel camera-panel">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Browser Webcam</p>
+                <h2>Capture Face Images</h2>
+            </div>
+            <span class="count-pill"><span id="captureCount">0</span>/30</span>
+        </div>
+        <select id="cameraSelect" class="camera-select"></select>
+        <div class="video-frame">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+        </div>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div class="form-actions">
+            <button type="button" class="primary-btn" id="startCamera">Start Camera</button>
+            <button type="button" class="secondary-btn" id="captureImages">Capture 30 Images</button>
+        </div>
+        <p class="status-line" id="captureStatus">Camera is not running.</p>
+    </section>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/add_student.js') }}"></script>
+{% endblock %}

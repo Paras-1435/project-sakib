@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Face Attendance{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('pages.dashboard') }}">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo">
+            <span>Face Attendance</span>
+        </a>
+        <nav class="nav">
+            <a class="{{ 'active' if active_page == 'dashboard' else '' }}" href="{{ url_for('pages.dashboard') }}">Dashboard</a>
+            <a class="{{ 'active' if active_page == 'add_student' else '' }}" href="{{ url_for('pages.add_student') }}">Add Student</a>
+            <a class="{{ 'active' if active_page == 'attendance' else '' }}" href="{{ url_for('pages.attendance') }}">Take Attendance</a>
+            <a class="{{ 'active' if active_page == 'view_attendance' else '' }}" href="{{ url_for('pages.view_attendance') }}">View Attendance</a>
+            <a class="{{ 'active' if active_page == 'manage_students' else '' }}" href="{{ url_for('pages.manage_students') }}">Manage Students</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <div>
+                <p class="eyebrow">Admin Panel</p>
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="topbar-actions">
+                <span id="clock" class="clock">--:--:--</span>
+                <button class="theme-toggle" id="themeToggle" type="button">Light</button>
+            </div>
+        </header>
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="toastHost" class="toast-host"></div>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
